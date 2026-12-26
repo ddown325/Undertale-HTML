@@ -929,3 +929,12 @@ and needs no bump.
 - Forced genocide: SPARE no longer works on any monster (regulars and bosses) while Flowey's route is forced.
 - Forced genocide: Flowey now stands at EVERY save point, each room with its own line, and if you keep saving at the same point he gets bored of you (three escalating bored lines). Saving still works normally.
 - Forced genocide: Flowey physically blocks the exit to the next area (Ruins exit, Snowdin town east, Waterfall end, Core elevator) until the current area is fully cleared - both the monster quota and its boss. He tells you how many are left.
+
+
+## v3.8.4 (2026-12-26)
+- Fixed the broken Flowey text (the face codes like "E5" and the "[1]" were printing as literal text). All his lines now render properly, in English and Japanese.
+- Flowey is friendlier now - the whole forced-genocide dialogue set was rewritten: he calls you friend/buddy/pal, jokes around, and stays warm while asking for very un-warm things.
+- Save prompt comes up noticeably faster after his speech.
+- After his speech at a save point you now get a choice: Save, or Ask how many monsters are left in the area (he answers with the count and reminds you about the area boss).
+- More bored lines if you keep saving at the same point (7-step escalation, from "We JUST did this" to impatient, then back to chipper).
+- In battle, under the forced route, the MERCY button is now completely tangled in Flowey's vines: it's visibly overgrown, the heart can't even navigate onto it, and pressing toward it gets you a vine-taunt instead of the mercy menu.
