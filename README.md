@@ -938,3 +938,9 @@ and needs no bump.
 - After his speech at a save point you now get a choice: Save, or Ask how many monsters are left in the area (he answers with the count and reminds you about the area boss).
 - More bored lines if you keep saving at the same point (7-step escalation, from "We JUST did this" to impatient, then back to chipper).
 - In battle, under the forced route, the MERCY button is now completely tangled in Flowey's vines: it's visibly overgrown, the heart can't even navigate onto it, and pressing toward it gets you a vine-taunt instead of the mercy menu.
+
+
+## v3.8.5 (2026-12-26)
+- MERCY button in battle is now the BROKEN button, grey-shaded, with Flowey's vines resting flat on top of it (no more floating vines / stone pillars).
+- The vines (and broken button) disappear when you die, so the GAME OVER screen is clean.
+- Save/Ask menu polished: cleaner question, snappier heart cursor, smoother re-entry after Ask.
