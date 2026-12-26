@@ -922,3 +922,10 @@ and needs no bump.
 - Naming yourself "kan": both screens now use proper line breaks ("Hey! / That's mine." and "I get to keep this, since / I made this port, nerd."), Japanese included.
 - TV den: the TV shows a readable game menu (DOOMED CORRIDORS / BRICK BREAK, Z play, X off), the player is frozen while it is open, both games return to the menu instead of leaving a black screen, the door is a visible TV icon and you enter/leave at the right spots facing the right way.
 - Loader: game files are always fetched fresh for the new version, and the page reloads once when a newer version has been installed (if the game already started you get a "save, then refresh" message instead).
+
+
+## v3.8.3 (2026-12-26)
+- TV den removed entirely (it broke the game and the door sat awkwardly in the wall). Naming yourself "kan" still gets the special lines.
+- Forced genocide: SPARE no longer works on any monster (regulars and bosses) while Flowey's route is forced.
+- Forced genocide: Flowey now stands at EVERY save point, each room with its own line, and if you keep saving at the same point he gets bored of you (three escalating bored lines). Saving still works normally.
+- Forced genocide: Flowey physically blocks the exit to the next area (Ruins exit, Snowdin town east, Waterfall end, Core elevator) until the current area is fully cleared - both the monster quota and its boss. He tells you how many are left.
