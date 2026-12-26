@@ -28,6 +28,26 @@ Besides the vanilla game, this build adds a few extras. (All of the game-data
 extras below shipped in **game data v1.1** — the loading-screen footer shows
 the current version; if you're on an older offline copy, re-download it.)
 
+**v3.8.1 — the Flowey save system actually works now.**
+
+1. **The FUN 51-55 gate no longer freezes the game.** The v3.8 version had a
+   real softlock: after Flowey's three-page speech at the savepoint, the
+   interaction state never reset — the player stood there unable to move,
+   talk, or save, forever. His speech now hands off to the vanilla save flow
+   (the star's dialog -> save menu), so you watch him talk, the save menu
+   opens, and saving works. His pop-up laugh also plays while he's on
+   screen (it was gated on a state that never applied), and leaving the
+   room within his 10 seconds no longer re-runs the whole event on return.
+2. **The "kan" name secret behaves.** The porter's line now shows on the
+   confirm screen every time (v3.8 burned a flag on first view — see it
+   once, back out, and it was gone forever), and it no longer fights with
+   the "Hey! That's mine." line each frame.
+3. **The TV den door is a door, not a trapdoor.** Both den doors needed
+   proximity *and* facing (30px, facing the door); v3.8 warped you on any
+   Z within 40px from any direction — including while talking to the TV.
+   The TV's one-time dialog also re-arms when you walk away and come back.
+4. `CACHE_VERSION → v3.8.1`; md5 manifest + lang mirrors regenerated.
+
 **v3.8 — the corridor finally talks like the last corridor, Flowey gets a FUN
 gate, and naming yourself after the porter opens a door.**
 
