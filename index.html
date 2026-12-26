@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+<script>
+window.__ring = [];
+(function () {
+  function fmt(a) { return [].slice.call(a).map(function (x) { return typeof x === 'string' ? x : String(x && x.message || x); }).join(' ').slice(0, 400); }
+  var oe = console.error, ow = console.warn;
+  console.error = function () { window.__ring.push({ t: 'err', m: fmt(arguments), at: performance.now() }); if (window.__ring.length > 600) window.__ring.shift(); oe.apply(console, arguments); };
+  console.warn = function () { window.__ring.push({ t: 'warn', m: fmt(arguments), at: performance.now() }); if (window.__ring.length > 600) window.__ring.shift(); ow.apply(console, arguments); };
+  window.addEventListener('error', function (e) {
+    window.__ring.push({ t: 'onerror', m: (e.message || '') + ' @ ' + (e.filename || '') + ':' + e.lineno + ' :: ' + String(e.error && e.error.stack || '').slice(0, 500) });
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__ring.push({ t: 'reject', m: String(e.reason).slice(0, 300) });
+  });
+})();
+</script>
+
+  <base href="./">
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>UNDERTALE</title>
+    <style>
+      html { background: #000; }
+      body {
+        margin: 0; padding: 0;
+        min-height: 100vh; min-height: 100dvh;
+        min-width: 100vw;
+        background: #000;
+        font-family: "Courier New", "Lucida Console", Monaco, monospace;
+        display: flex; flex-direction: column;
+        overflow-x: hidden;
+        place-items: center;
+      }
+      body.scrollingDisabled { overflow: hidden; }
+      .emscripten { padding-right: 0; display: block; }
+      div.emscripten { text-align: center; }
+
+      /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
+      canvas.emscripten {
+        display: none;
+        background-color: black;
+        transition: opacity 5s ease-in;
+        -webkit-transition: opacity 5s ease-in;
+        opacity: 0;
+        image-rendering: optimizeSpeed;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: -o-crisp-edges;
+        image-rendering: pixelated;
+        -ms-interpolation-mode: nearest-neighbor;
+      }
+      canvas.emscripten.active { opacity: 1; }
+      #status { display: none; }
+      .loading, #message-container { display: none; }
+
+      /* ============ loading screen ============ */
+      @font-face {
+        font-family: 'Press Start 2P';
+        src: url(data:font/woff2;base64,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) format('woff2');
+        font-weight: normal; font-style: normal; font-display: block;
+      }
+      #utLoader {
+        position: fixed; inset: 0; z-index: 9999;
+        background: #000;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+      }
+      #utLoader.hide { display: none; }
+      #utLoader svg { display: block; }
+      #utPct {
+        margin-top: 34px;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 18px; color: #fff;
+        letter-spacing: 0.06em;
+      }
+      #utStage {
+        margin-top: 18px;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 8px; color: #6e6e6e;
+        letter-spacing: 0.28em; text-transform: uppercase;
+        min-height: 10px;
+      }
+      #utStage.err { color: #ff0000; letter-spacing: 0.14em; }
+      #utLoader.done #utHeartFill { animation: utFlash 0.32s steps(2, jump-none) 1; }
+      @keyframes utFlash { 0% { fill: #fff; } 100% { fill: #ff0000; } }
+      #utWarn {
+        position: absolute; top: 14px; left: 0; right: 0;
+        text-align: center; padding: 0 16px;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 8px; color: #e0b400; line-height: 1.9;
+      }
+      #utRetry {
+        margin-top: 30px;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 11px; color: #ff9c00;
+        background: #000;
+        border: 2px solid #ff9c00;
+        padding: 12px 34px; cursor: pointer;
+      }
+      #utRetry:hover, #utRetry:focus-visible { background: #ff9c00; color: #000; }
+      .ut-bottom {
+        position: absolute; bottom: 14px; left: 0; right: 0;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
+        padding: 0 18px;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 8px; color: #4a4a4a; letter-spacing: 0.12em;
+      }
+      .ut-bottom a { color: #4a4a4a; text-decoration: none; }
+      .ut-bottom a:hover, .ut-bottom a:focus-visible { color: #9e9e9e; }
+      @media (max-width: 480px) {
+        #utPct { font-size: 15px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #utLoader.done #utHeartFill { animation: none; }
+      }
+
+      /* paused engine (the pause menu overlays it) */
+      canvas.paused { filter: blur(2px) grayscale(1); }
+      canvas.unpaused { filter: none; }
+      #utPauseMenu { display: none; }
+    </style>
+  </head>
+  <body>
+    <script>
+      /* v2.3: the wasm audio engine logs "Warning: Prevented call into an
+         uninitialised yyal from Audio_EngineInvokeCallback" hundreds of
+         times while the audio context is not yet running. The runner
+         already guards the actual call - the log line is pure console
+         noise. Filter exactly that message; everything else passes. */
+      (function () {
+        var NOISE = /Prevented call into an uninitialised yyal/;
+        ['log', 'warn'].forEach(function (fn) {
+          var orig = console[fn] && console[fn].bind(console);
+          if (!orig) return;
+          console[fn] = function () {
+            for (var i = 0; i < arguments.length; i++) {
+              if (typeof arguments[i] === 'string' && NOISE.test(arguments[i])) return;
+            }
+            return orig.apply(null, arguments);
+          };
+        });
+      })();
+    </script>
+    <canvas id="canvas" class="emscripten" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
+
+
+    <!-- legacy elements kept for the GameMaker loader (index.js) - kept hidden -->
+    <div class="loading" id="legacyLoading" hidden>
+      <div class="spinner" id="spinner" hidden></div>
+      <div class="emscripten" id="status"></div>
+      <progress value="0" max="100" id="progress" hidden="1"></progress>
+    </div>
+    <div id="message-container">
+      <div id="messages"></div>
+    </div>
+    <div id="output-container" hidden>
+      <textarea id="output" rows="8"></textarea>
+    </div>
+
+    <!-- ============ loading screen ============ -->
+    <div id="utLoader">
+      <div id="utWarn" hidden></div>
+      <svg id="utHeart" viewBox="0 0 11 10" width="33" height="30" shape-rendering="crispEdges" aria-hidden="true">
+        <defs>
+          <clipPath id="utHeartClip">
+            <rect x="2" y="0" width="2" height="1"/><rect x="7" y="0" width="2" height="1"/>
+            <rect x="1" y="1" width="4" height="1"/><rect x="6" y="1" width="4" height="1"/>
+            <rect x="0" y="2" width="11" height="3"/>
+            <rect x="1" y="5" width="9" height="1"/><rect x="2" y="6" width="7" height="1"/>
+            <rect x="3" y="7" width="5" height="1"/><rect x="4" y="8" width="3" height="1"/>
+            <rect x="5" y="9" width="1" height="1"/>
+          </clipPath>
+        </defs>
+        <g fill="#3a0508">
+          <rect x="2" y="0" width="2" height="1"/><rect x="7" y="0" width="2" height="1"/>
+          <rect x="1" y="1" width="4" height="1"/><rect x="6" y="1" width="4" height="1"/>
+          <rect x="0" y="2" width="11" height="3"/>
+          <rect x="1" y="5" width="9" height="1"/><rect x="2" y="6" width="7" height="1"/>
+          <rect x="3" y="7" width="5" height="1"/><rect x="4" y="8" width="3" height="1"/>
+          <rect x="5" y="9" width="1" height="1"/>
+        </g>
+        <g clip-path="url(#utHeartClip)">
+          <rect id="utHeartFill" x="0" y="10" width="11" height="10" fill="#FF0000"/>
+        </g>
+      </svg>
+      <div id="utPct">0%</div>
+      <div id="utStage">LOADING</div>
+      <button id="utRetry" type="button" hidden>RETRY</button>
+      <div class="ut-bottom">
+        <span>port by Kantasu</span>
+        <span>v2.8</span>
+        <a id="utOfflineLink" href="https://github.com/ddown325/Undertale-HTML/releases/latest/download/UNDERTALE-offline.html" target="_blank" rel="noopener">offline version</a>
+      </div>
+    </div>
+
+    <script src="savesync.js"></script>
+    <script>
+    /* [ut-gamestorage-inline] ====================================================
+       THE SAVE FIX (v1.5/v1.6) - this must run BEFORE any game script is loaded.
+
+       The runner picks its savedata file system ONCE, at mount time:
+
+         window.oprt && window.oprt.gameStorage ? GXMFS : IDBFS   (runner.js)
+
+       and its syncfs dispatcher skips any mount without a .zk method -
+       IDBFS has none, so on a plain web host an IDBFS mount means the
+       save system silently no-ops (nothing loads, nothing persists).
+
+       Before v1.5 the polyfill below lived only in index.js, which is
+       appended as a dynamic <script> TOGETHER with runner.js - two async
+       scripts racing. Whenever the runner reached its mount first, every
+       save was lost: boot showed the name-picking flow again, boss states
+       vanished, "saves are deleted constantly". Installing the polyfill
+       here, synchronously during page parse - long before the loader
+       appends any dynamic script - makes GXMFS win every time.
+
+       index.js keeps a guarded copy (no-op when this one ran) as a second
+       line of defense for exotic embeds. Do not remove either.
+       ========================================================================= */
+    (function () {
+      "use strict";
+      if (window.oprt && window.oprt.gameStorage) return;   /* real platform - stay out */
+      window.oprt = window.oprt || {};
+
+      function openDB() {
+        return new Promise(function (resolve, reject) {
+          var req;
+          try { req = indexedDB.open("/_savedata", 21); }
+          catch (e) { reject(e); return; }
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains("FILE_DATA")) db.createObjectStore("FILE_DATA");
+          };
+          req.onsuccess = function (e) { resolve(e.target.result); };
+          /* v1.6: if some other tool ever raised the DB version above 21, a
+             fixed-version open fails with VersionError forever and the game
+             can neither load nor save. Fall back to a version-less open,
+             which always succeeds and never upgrades anything. */
+          req.onerror = function () {
+            if (req.error && req.error.name === "VersionError") {
+              var req2;
+              try { req2 = indexedDB.open("/_savedata"); }
+              catch (e2) { reject(e2); return; }
+              req2.onsuccess = function (e2) { resolve(e2.target.result); };
+              req2.onerror = function () { reject(req2.error); };
+            } else {
+              reject(req.error);
+            }
+          };
+          req.onblocked = function () { reject(new Error("db blocked")); };
+        });
+      }
+
+      /* v1.6: heal records whose contents lost its type in an ancient
+         mirror-import (plain {0:..,1:..} objects instead of Uint8Array).
+         The runner would otherwise copy the garbage into its in-memory FS,
+         read garbage from it and write garbage back - forever. Numeric-key
+         objects revive in ascending key order, so Object.values is exact. */
+      function saneNode(node) {
+        if (!node || typeof node !== "object") return node;
+        var c = node.contents;
+        if (c instanceof Uint8Array || c instanceof ArrayBuffer || typeof c === "string" || c == null) return node;
+        if (ArrayBuffer.isView(c)) return node;
+        if (typeof c === "object") {
+          var vals = Object.values(c);
+          var bad = false;
+          for (var i = 0; i < vals.length; i++) {
+            var v = vals[i];
+            if (typeof v !== "number" || v < 0 || v > 255 || Math.floor(v) !== v) { bad = true; break; }
+          }
+          var bytes = bad ? new Uint8Array(0) : new Uint8Array(vals);
+          var out = {
+            timestamp: (node.timestamp instanceof Date) ? node.timestamp :
+                        (node.timestamp ? new Date(Number(node.timestamp) || 0) : new Date(0)),
+            mode: typeof node.mode === "number" ? node.mode : 33206,
+            contents: bytes
+          };
+          return out;
+        }
+        return node;
+      }
+
+      function tx(mode, fn) {
+        return openDB().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            try {
+              var t = db.transaction(["FILE_DATA"], mode);
+              var st = t.objectStore("FILE_DATA");
+              var out = fn(st);
+              t.oncomplete = function () { resolve(out && out.__req ? out.__req.result : out); db.close(); };
+              t.onerror = function () { reject(t.error); db.close(); };
+              t.onabort = function () { reject(t.error || new Error("abort")); db.close(); };
+            } catch (e) { reject(e); }
+          });
+        });
+      }
+
+      function norm(key) {
+        key = String(key);
+        return key.charAt(0) === "/" ? key : "/_savedata/" + key;
+      }
+
+      function toNode(value) {
+        if (value && typeof value === "object" && "contents" in value) return value;
+        return { timestamp: new Date(), mode: 33206, contents: value };
+      }
+
+      /* [ut-savedata-healer] ==================================================
+         v1.8. The game keeps EVERY file inside undertale.sav as one JSON
+         map ( { "file0": "<549 lines>", "file9": ...,
+         "undertale.ini": ... } ). scr_load reads file0 line-by-line with
+         exactly 549 readlns, and any ossafe_file_text_* call on a file
+         that failed to open is a FATAL GameMaker exception (crash.log:
+         "File is not opened for reading" -> the runner re-inits, the
+         player loses the session). Old cloud-synced / pre-v1.7 maps can
+         be short, truncated or missing entries, so the sav the game
+         reads is validated and repaired HERE, at the only door the
+         runner uses to fetch it (gameStorage.get), before the game
+         ever decodes it. Repairs are written straight back. */
+      function __utNodeText(node) {
+        var c = node && node.contents;
+        if (c == null) return "";
+        if (typeof c === "string") return c;
+        if (c instanceof Uint8Array || c instanceof ArrayBuffer) {
+          try {
+            return new TextDecoder("utf-8").decode(c instanceof Uint8Array ? c : new Uint8Array(c));
+          } catch (e) { return ""; }
+        }
+        return String(c);
+      }
+      function __utFixFile0(txt) {
+        if (typeof txt !== "string" || !txt) return null;
+        var t = txt.replace(/\r\n?/g, "\n");
+        if (t.charAt(t.length - 1) !== "\n") t += "\n";
+        var L = t.split("\n");
+        /* split leaves a trailing "" after the final newline */
+        while (L.length && L[L.length - 1] === "") L.pop();
+        if (L.length === 0) return null;
+        for (var i = 0; i < 549; i++) {
+          if (L[i] === undefined || L[i] === "") L[i] = "0";
+        }
+        L.length = 549;
+        var out = "";
+        for (var n = 0; n < 549; n++) out += L[n] + "\n";
+        return out;
+      }
+      function __utSynthIni(txt) {
+        var L = String(txt).replace(/\r\n?/g, "\n").split("\n");
+        var g = function (i, d) { var v = (L[i] !== undefined) ? String(L[i]).replace(/^\s+|\s+$/g, "") : ""; return v || d; };
+        return "[General]\nName=" + g(0, "FRISK") + "\nLove=" + g(1, "1") +
+          "\nTime=" + g(548, "0") + "\nKills=" + g(11, "0") + "\nRoom=" + g(547, "5") + "\n";
+      }
+      function __utIniOk(txt) {
+        return typeof txt === "string" && /^\s*\[General\]/i.test(txt);
+      }
+      function __utHealSavNode(node) {
+        /* returns the node (repaired in place) - caller persists if changed */
+        var txt = __utNodeText(node);
+        if (txt.charCodeAt(txt.length - 1) === 0) txt = txt.slice(0, -1);
+        var map, dead = false;
+        try { map = JSON.parse(txt); } catch (e) { map = null; }
+        if (!map || typeof map !== "object") { map = {}; dead = true; }
+        var changed = dead;
+        /* file0 - the load-bearing entry: scr_load reads exactly 549 lines */
+        var f0 = __utFixFile0(map["file0"]);
+        if (f0 === null) {
+          /* recover: from the on-disk record, else the localStorage mirror,
+             else synthesize a fresh LV1 file so the game boots instead of
+             throwing the fatal "File is not opened for reading" */
+          var rec = null, mir = null;
+          try { rec = window.oprt.__utGetFSFile && window.oprt.__utGetFSFile("file0"); } catch (e0) {}
+          try { mir = localStorage.getItem("ut/_savedata/file0"); } catch (e1) {}
+          var cand = rec || mir;
+          f0 = __utFixFile0(cand);
+          if (f0 === null) {
+            f0 = "FRISK\n";
+            for (var z = 1; z < 549; z++) f0 += (z === 547 ? "5" : "0") + "\n";
+          }
+        }
+        if (map["file0"] !== f0) { map["file0"] = f0; changed = true; }
+        /* file9 - the temp save: same 549-line format, heal the same way */
+        if (map["file9"] !== undefined && map["file9"] !== null) {
+          var f9 = __utFixFile0(map["file9"]);
+          if (f9 === null) { delete map["file9"]; changed = true; }
+          else if (map["file9"] !== f9) { map["file9"] = f9; changed = true; }
+        }
+        /* undertale.ini - scr_gameoverb / obj_titleimage open + write it;
+           a missing one is the same fatal class */
+        if (!__utIniOk(map["undertale.ini"])) {
+          var iniRec = null, iniMir = null;
+          try { iniRec = window.oprt.__utGetFSFile && window.oprt.__utGetFSFile("undertale.ini"); } catch (e2) {}
+          try { iniMir = localStorage.getItem("ut/_savedata/undertale.ini"); } catch (e3) {}
+          var ini = __utIniOk(iniRec) ? iniRec : (__utIniOk(iniMir) ? iniMir : __utSynthIni(f0));
+          map["undertale.ini"] = ini;
+          changed = true;
+        }
+        if (!changed) return { node: node, changed: false };
+        var out = JSON.stringify(map) + "\u0000";
+        var healed = { timestamp: new Date(), mode: 33206, contents: new TextEncoder().encode(out) };
+        try { console.log("[ut-heal] repaired undertale.sav" + (dead ? " (unparseable JSON - rebuilt)" : "")); } catch (e4) {}
+        return { node: healed, changed: true };
+      }
+
+      /* legacy-record sweep: records whose timestamp is not a Date crash
+         the runner's own GXMFS.syncfs ("w.timestamp.getTime is not a
+         function") on every reconcile. Normalize them once per session;
+         content is preserved byte-for-byte. */
+      function __utSweepLegacyTimestamps() {
+        if (window.__utSweptTS) return;
+        window.__utSweptTS = true;
+        openDB().then(function (db) {
+          return new Promise(function (resolve) {
+            try {
+              var t = db.transaction(["FILE_DATA"], "readwrite");
+              var st = t.objectStore("FILE_DATA");
+              var fixed = 0;
+              var cur = st.openCursor();
+              cur.onsuccess = function (e) {
+                var c = e.target.result;
+                if (!c) { if (fixed) console.log("[ut-heal] normalized " + fixed + " legacy record timestamp(s)"); db.close(); resolve(); return; }
+                var n = c.value;
+                if (n && typeof n === "object" && !(n.timestamp instanceof Date)) {
+                  try {
+                    var ts = n.timestamp ? new Date(Number(n.timestamp) || 0) : new Date(0);
+                    if (isNaN(ts.getTime())) ts = new Date(0);
+                    c.update({ timestamp: ts, mode: (typeof n.mode === "number" ? n.mode : 33206), contents: n.contents });
+                    fixed++;
+                  } catch (er) {}
+                }
+                c.continue();
+              };
+              cur.onerror = function () { db.close(); resolve(); };
+              t.oncomplete = function () { db.close(); resolve(); };
+            } catch (e) { db.close(); resolve(); }
+          });
+        }).catch(function () {});
+      }
+
+      window.oprt = window.oprt || {};
+      window.oprt.__utGetFSFile = function (name) {
+        /* synchronous last-resort readers for the healer's recovery paths.
+           Mirror format (savesync.js): OBJ:{"contents":"AB:<b64>",...}
+           or a bare AB:<b64> leaf. */
+        try {
+          var raw = localStorage.getItem("ut/_savedata/" + name);
+          if (raw == null) return null;
+          var leaf = null;
+          if (raw.indexOf("OBJ:") === 0) {
+            try {
+              var nd = JSON.parse(raw.slice(4));
+              leaf = nd && typeof nd === "object" ? nd.contents : null;
+            } catch (e) { return null; }
+          } else leaf = raw;
+          if (typeof leaf !== "string" || leaf.indexOf("AB:") !== 0) return null;
+          var b64 = leaf.slice(3), bin = atob(b64), s = "";
+          for (var i = 0; i < bin.length; i++) s += String.fromCharCode(bin.charCodeAt(i) & 0xff);
+          return s;
+        } catch (e) { return null; }
+      };
+
+      window.oprt.gameStorage = {
+        open: function (name) {
+          if (!window.__gsTrace) window.__gsTrace = [];
+          if (window.__gsTrace.length > 400) window.__gsTrace.splice(0, 200);
+          window.__gsTrace.push("open:" + name);
+          __utSweepLegacyTimestamps();
+          /* DELETE GUARD v2 (v1.5) - NEVER delete through the polyfill.
+             WHY: the runner's reconciles are NOT serialized ("FS.syncfs
+             operations in flight at once"). At boot / game restart the
+             savedata mount is torn down and re-mounted; a SAVE reconcile
+             racing the fresh mount enumerates the still-EMPTY local FS and
+             tries to delete every remote entry "missing" from it:
+             undertale.sav, file0, undertale.ini - the player's whole save,
+             gone. GXMFS reuses its cached handle across remounts, so a
+             seen-this-mount check is not enough (v1 guard was bypassed
+             exactly that way). The game NEVER legitimately deletes these
+             files: True Reset and the decomp wipe write NEW content over
+             them (put). So: refuse every delete. Deletes are logged as
+             del-blocked for diagnosis. */
+          var seen = {};
+          function listAll() {
+            return new Promise(function (resolve) {
+              openDB().then(function (db) {
+                try {
+                  var t = db.transaction(["FILE_DATA"], "readonly");
+                  var st = t.objectStore("FILE_DATA");
+                  var entries = {};
+                  var cur = st.openCursor();
+                  cur.onsuccess = function (e) {
+                    var c = e.target.result;
+                    if (!c) { resolve(entries); db.close(); return; }
+                    var n = c.value;
+                    entries[c.key] = {
+                      timestamp: (n && n.timestamp instanceof Date) ? n.timestamp :
+                                  (n && n.timestamp ? new Date(n.timestamp) : new Date(0)),
+                      mode: n ? n.mode : 33206
+                    };
+                    c.continue();
+                  };
+                  cur.onerror = function () { resolve({}); db.close(); };
+                } catch (e) { resolve({}); db.close(); }
+              }, function () { resolve({}); });
+            });
+          }
+          return {
+            list: function () {
+              if (window.__gsTrace.length > 400) window.__gsTrace.splice(0, 200);
+              window.__gsTrace.push("list:" + name); return listAll();
+            },
+            get: function (key) {
+              if (window.__gsTrace.length > 400) window.__gsTrace.splice(0, 200);
+              window.__gsTrace.push("get:" + name + "/" + key);
+              seen[norm(key)] = true;
+              return tx("readonly", function (st) {
+                var r = st.get(norm(key));
+                return { __req: r };
+              }).then(function (node) {
+                if (node === undefined) return node;
+                var healed = saneNode(node);
+                if (norm(key) === "/_savedata/undertale.sav" && healed) {
+                  try {
+                    var res = __utHealSavNode(healed);
+                    if (res.changed) {
+                      healed = res.node;
+                      /* persist the repair so the next boot starts clean */
+                      tx("readwrite", function (st) {
+                        st.put(healed, norm(key));
+                      }).catch(function () {});
+                    }
+                  } catch (e) {}
+                }
+                return healed;
+              });
+            },
+            put: function (node, key) {
+              var n = saneNode(toNode(node));
+              if (window.__gsTrace.length > 400) window.__gsTrace.splice(0, 200);
+              window.__gsTrace.push("put:" + name + "/" + key + " len=" +
+                (n && n.contents ? (n.contents.byteLength !== undefined ? n.contents.byteLength : n.contents.length) : "?"));
+              seen[norm(key)] = true;
+              return tx("readwrite", function (st) {
+                st.put(n, norm(key));
+              });
+            },
+            "delete": function (key) {
+              /* DELETE GUARD v2: refuse EVERY delete (see comment above).
+                 The runner only ever deletes here through its racing
+                 reconcile bug - which wipes the player's save. The game
+                 itself resets by overwriting files (put), never by
+                 deleting them. */
+              if (window.__gsTrace.length > 400) window.__gsTrace.splice(0, 200);
+              window.__gsTrace.push("del-blocked:" + name + "/" + key);
+              return Promise.resolve();
+            }
+          };
+        }
+      };
+    })();
+    </script>
+    <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================
+       *  HARDER SANS (session roll, 1 in 3)
+       *  ----------------------------------------------------------
+       *  One roll per page load. If it hits, every Sans fight this
+       *  session plays mus_zz_megalovania_alternate.ogg instead of
+       *  Megalovania (VFS swap in main()). Session-scoped on purpose:
+       *  the runner decodes each sound index once and caches it for
+       *  the life of the page, so a per-fight swap would desync.
+       *  (v2.0: the old hardmode.flag damage write is gone - that
+       *  game-data hook never worked in any shipped version and its
+       *  bytecode scaffolding is what crashed the Sans trigger. The
+       *  alternate track is the feature.)
+       *  (index.js carries a guarded copy of the roll for exotic
+       *  embeds that load it standalone - e.g. the offline build.)
+       * ========================================================== */
+      var UT_HARD_SANS = (Math.random() < 1 / 3);
+      window.__utHardSans = UT_HARD_SANS;
+
+      /* ==========================================================
+       *  v1.9 - BOSS STATE PENDING WRITE (the "state did not take" fix)
+       *  ----------------------------------------------------------
+       *  Boss states used to be written by index.js while the runner
+       *  was still live; the dying page's teardown syncfs could then
+       *  flush the OLD in-memory savedata back over the fresh records,
+       *  so the next boot continued the PREVIOUS save instead of the
+       *  boss you picked. index.js now only BUILDS the state (file0 /
+       *  undertale.ini / the merged undertale.sav map) and stashes the
+       *  three finished texts in sessionStorage; this module writes
+       *  them here, at page parse - before the runner even exists, so
+       *  nothing can race or clobber them, and the runner mounts the
+       *  new state directly.
+       * ========================================================== */
+      (function applyPendingBossWrite() {
+        var raw = null;
+        try { raw = sessionStorage.getItem('utBossWrite'); } catch (e) { return; }
+        if (!raw) return;
+        try { sessionStorage.removeItem('utBossWrite'); } catch (e2) {}
+        var p = null;
+        try { p = JSON.parse(raw); } catch (e3) { return; }
+        if (!p || !p.file0) return;
+        var ts = Date.now();
+        var enc = function (text) { return new TextEncoder().encode(text); };
+        var b64 = function (bytes) {
+          var s = '';
+          for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+          return btoa(s);
+        };
+        /* keep the localStorage mirror the pause menu / helpers read in
+           step with the database (the periodic mirror would catch up in
+           up to 10 s - not good enough right after a state switch) */
+        var mirror = function (name, text) {
+          try {
+            var key = 'ut/_savedata/' + name;
+            localStorage.setItem(key,
+              'OBJ:{"contents":"AB:' + b64(enc(text)) +
+              '","mode":"JS:33206","timestamp":"DATE:' + ts + '"}');
+            localStorage.setItem(key + '::ts', String(ts));
+          } catch (e4) {}
+        };
+        var store = window.oprt && window.oprt.gameStorage &&
+                     window.oprt.gameStorage.open('/_savedata');
+        if (store) {
+          var put = function (key, text) {
+            return store.put({ timestamp: new Date(ts), mode: 33206,
+                               contents: enc(text) }, key);
+          };
+          Promise.all([
+            put('/_savedata/undertale.sav', p.sav + '\u0000'),
+            put('/_savedata/file0', p.file0),
+            put('/_savedata/undertale.ini', p.ini)
+          ]).then(function () {
+            mirror('undertale.sav', p.sav + '\u0000');
+            mirror('file0', p.file0);
+            mirror('undertale.ini', p.ini);
+            console.log('[UTBossStates] wrote ' + (p.label || 'boss') +
+                        ' state at boot (undertale.sav + file0/ini) - CONTINUE starts at the boss');
+          }, function (err) {
+            console.log('[UTBossStates] pending boss state write FAILED:', err);
+          });
+        }
+      })();
+
+      /* ==========================================================
+       *  CONFIG - bump CACHE_VERSION whenever you update any game
+       *  file (game.unx parts, runner.*, lang/*) so every visitor
+       *  re-downloads instead of using their stale offline copy.
+       * ========================================================== */
+      var CACHE_VERSION = 'v3.8';
+      var CACHE_NAME = 'undertale-html-' + CACHE_VERSION;
+
+      /* exact byte sizes - used for progress when a response has no
+       * Content-Length, and to detect stale cached copies */
+      var SIZES = {
+        'game.unx.part1': 19993648,
+        'game.unx.part2': 19993648,
+        'game.unx.part3': 19993648,
+        'game.unx.part4': 19993648,
+        'game.unx.part5': 20097844,
+        'runner.wasm': 5645898,
+        'runner.data': 12561615,
+        'audio-worklet.js': 491
+      };
+      var PARTS = ['game.unx.part1', 'game.unx.part2', 'game.unx.part3', 'game.unx.part4', 'game.unx.part5'];
+      var RUNTIME = ['runner.wasm', 'runner.data', 'audio-worklet.js'];
+      /* v2.3: lang/*.json are reference mirrors of the text compiled into
+         game.unx - the game itself never reads them (scr_gettext reads the
+         in-data ds_maps), so they no longer block the boot. They are
+         fetched in the background after the game starts, purely to keep
+         the offline cache complete; the VFS serves a valid empty stub. */
+      var LAZY = ['lang/lang_en.json', 'lang/lang_ja.json'];
+      /* v2.0: computed from SIZES so the progress bar can never drift out
+         of sync with a shard resize again */
+      var TOTAL_BYTES = 0;
+      for (var sz in SIZES) TOTAL_BYTES += SIZES[sz];
+
+      var el = {
+        loader: document.getElementById('utLoader'),
+        warn: document.getElementById('utWarn'),
+        stage: document.getElementById('utStage'),
+        pct: document.getElementById('utPct'),
+        heartFill: document.getElementById('utHeartFill'),
+        retry: document.getElementById('utRetry'),
+        status: document.getElementById('status')
+      };
+
+      /* ---------------- progress ---------------- */
+      var received = {};    /* file -> bytes confirmed */
+
+      function totalReceived() {
+        var t = 0;
+        for (var k in received) t += received[k];
+        return t;
+      }
+
+      var complete = false;
+
+      function updateUI(stageText) {
+        var done = totalReceived();
+        var frac = Math.max(0, Math.min(1, done / TOTAL_BYTES));
+        el.heartFill.setAttribute('y', String(10 - 10 * frac));
+        el.pct.textContent = Math.floor(frac * 100) + '%';
+        if (frac >= 0.999 && !complete) {
+          complete = true;
+          el.loader.classList.add('done');
+        }
+        if (stageText) el.stage.textContent = stageText;
+      }
+      updateUI();
+
+      function fail(msg) {
+        el.stage.textContent = msg;
+        el.stage.classList.add('err');
+        el.retry.hidden = false;
+      }
+      el.retry.addEventListener('click', function () { location.reload(); });
+
+      /* ---------------- fetch one file (cache -> network w/ progress -> cache) ---------------- */
+      function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+      function readWithProgress(resp, name, onBytes) {
+        if (!resp.body || typeof resp.body.getReader !== 'function') {
+          return resp.arrayBuffer().then(function (buf) {
+            onBytes(buf.byteLength);
+            return buf;
+          });
+        }
+        var reader = resp.body.getReader();
+        var chunks = [], got = 0;
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              var out = new Uint8Array(got), o = 0;
+              for (var i = 0; i < chunks.length; i++) { out.set(chunks[i], o); o += chunks[i].length; }
+              return out.buffer;
+            }
+            chunks.push(r.value);
+            got += r.value.length;
+            onBytes(got);
+            return pump();
+          });
+        }
+        return pump();
+      }
+
+      async function fetchFile(name, attempt) {
+        attempt = attempt || 0;
+        var url = new URL(name, document.baseURI).href;
+
+        /* 1. page-level Cache API read (works even before the SW controls us).
+           v2.4: read ONLY from THIS version's cache. A bare caches.match()
+           searches every cache on the origin and can hand back a part from
+           an old deploy's cache (same byte size, different content) - the
+           runner then boots a frankenstein data file and dies with no error
+           the page can catch. Old caches are purged at parse time below, so
+           scoping the read here makes a wrong-version serve impossible. */
+        try {
+          var verCache = await caches.open(CACHE_NAME);
+          var hit = await verCache.match(url);
+          if (hit) {
+            var cl = +(hit.headers.get('Content-Length') || 0);
+            var expected = SIZES[name] || 0;
+            if (!expected || !cl || cl === expected) {
+              var buf = await hit.arrayBuffer();
+              received[name] = buf.byteLength;
+              updateUI();
+              return new Uint8Array(buf);
+            }
+            /* stale size -> fall through and re-download */
+          }
+        } catch (e) { /* storage unavailable - just stream */ }
+
+        /* 2. network download with live progress */
+        try {
+          var resp = await fetch(url, { cache: 'default', credentials: 'same-origin' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status + ' for ' + name);
+          var cloneForCache = null;
+          try { cloneForCache = resp.clone(); } catch (e) {}
+          var data = new Uint8Array(await readWithProgress(resp, name, function (n) {
+            received[name] = n;
+            updateUI();
+          }));
+          /* 3. store for instant + offline repeat visits */
+          if (cloneForCache) {
+            try {
+              var cache = await caches.open(CACHE_NAME);
+              await cache.put(url, cloneForCache);
+            } catch (e) { /* private mode etc. - fine */ }
+          }
+          return data;
+        } catch (err) {
+          if (attempt < 2) {
+            console.warn('[loader] retrying', name, err && err.message);
+            await sleep(700 * (attempt + 1));
+            return fetchFile(name, attempt + 1);
+          }
+          throw err;
+        }
+      }
+
+      /* ---------------- merge the game data ---------------- */
+      function mergeParts(buffers) {
+        var total = 0, i;
+        for (i = 0; i < buffers.length; i++) total += buffers[i].length;
+        var merged = new Uint8Array(total), off = 0;
+        for (i = 0; i < buffers.length; i++) { merged.set(buffers[i], off); off += buffers[i].length; }
+        return merged;
+      }
+
+      /* ---------------- runner boot ---------------- */
+      var VFS = {}; /* filename -> blob URL served to the GameMaker runtime */
+
+      function installInterceptors() {
+        var swap = function (url) {
+          if (typeof url !== 'string') return url;
+          for (var name in VFS) {
+            if (url.indexOf(name) >= 0) return VFS[name];
+          }
+          return url;
+        };
+        var originalFetch = window.fetch;
+        window.fetch = async function () {
+          var a = arguments;
+          if (typeof a[0] === 'string') {
+            return originalFetch.call(this, swap(a[0]), a[1]);
+          }
+          if (a[0] && a[0] instanceof Request) {
+            var swapped = swap(a[0].url);
+            if (swapped !== a[0].url) return originalFetch.call(this, new Request(swapped, a[0]), a[1]);
+          }
+          return originalFetch.apply(this, a);
+        };
+        var originalOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          var rest = Array.prototype.slice.call(arguments, 2);
+          return originalOpen.apply(this, [method, swap(url)].concat(rest));
+        };
+        /* audio worklet module is fetched by URL too */
+        if (window.AudioWorklet && AudioWorklet.prototype) {
+          var origAddModule = AudioWorklet.prototype.addModule;
+          AudioWorklet.prototype.addModule = function (url, opts) {
+            return origAddModule.call(this, swap(url), opts);
+          };
+        }
+      }
+
+      /* clean the GameMaker loader's raw status strings for the stage line */
+      var STAGE_MAP = [
+        [/download/i, 'LOADING ENGINE'],
+        [/compil/i, 'LOADING ENGINE'],
+        [/initialis|initializ/i, 'STARTING GAME'],
+        [/prepare/i, 'STARTING GAME'],
+        [/start|run/i, 'STARTING GAME']
+      ];
+      function translateGM(t) {
+        t = String(t).replace(/[\s.]*\d+%\s*$/, '').replace(/\.+$/, '').trim();
+        for (var i = 0; i < STAGE_MAP.length; i++) {
+          if (STAGE_MAP[i][0].test(t)) return STAGE_MAP[i][1];
+        }
+        return t.toUpperCase().slice(0, 24);
+      }
+
+      function startRunnerScripts() {
+        /* mirror the hidden GameMaker status into the stage line while it boots */
+        var mirror = setInterval(function () {
+          var t = el.status && el.status.textContent ? el.status.textContent.trim() : '';
+          if (t) el.stage.textContent = translateGM(t);
+        }, 300);
+
+        var hide = function () {
+          if (el.loader.classList.contains('hide')) return;
+          clearInterval(mirror);
+          el.loader.classList.add('hide');
+        };
+        /* hide as soon as the game prints its first frame */
+        var origLog = console.log.bind(console);
+        console.log = function (t) {
+          if (typeof t === 'string' && t.indexOf('Entering main loop') >= 0) {
+            console.log = origLog;
+            hide();
+          }
+          origLog.apply(console, arguments);
+        };
+        /* belt and braces: the canvas gets .active at the same moment */
+        var poll = setInterval(function () {
+          if (document.getElementById('canvas').classList.contains('active')) {
+            clearInterval(poll); hide();
+          }
+        }, 500);
+
+        el.stage.textContent = 'STARTING GAME';
+        updateUI('STARTING GAME');
+        el.pct.textContent = '100%';
+
+        armBootWatchdog();
+        /* the watchdog ticket is only valid until the game actually runs */
+        var wdClear = setInterval(function () {
+          if (!window.UT_BOOTED) return;
+          try { sessionStorage.removeItem('utBootWatchdog'); } catch (e) {}
+          clearInterval(wdClear);
+        }, 1000);
+
+        /* v2.5: STRICT ORDER - index.js MUST finish loading before runner.js is
+           even appended. Both scripts are dynamic (async by default), so they
+           used to execute in whatever order they arrived. On a reload the
+           service worker serves runner.js cache-first (instant) while index.js
+           is network-first (100-500ms on a real host), so runner.js executed
+           FIRST and blew up with "manifestFiles is not defined" (the function
+           lives in index.js; the runner calls it during its boot, right after
+           the savedata mount). The engine then died silently - the exact
+           "after a first load the engine fails to load, hard reload fixes it"
+           bug. Chaining the appends restores the template's original order
+           no matter which one the network delivers first. */
+        var s1 = document.createElement('script');
+        s1.src = 'index.js';
+        s1.onerror = function () { fail('COULD NOT LOAD INDEX.JS'); };
+        s1.onload = function () {
+          var s2 = document.createElement('script');
+          s2.src = 'runner.js';
+          s2.onerror = function () { fail('COULD NOT LOAD RUNNER.JS'); };
+          document.body.appendChild(s2);
+        };
+        document.body.appendChild(s1);
+      }
+
+      /* ---------------- service worker (oggs + offline shell) ---------------- */
+      function registerSW() {
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.register('sw.js').then(function (reg) {
+          /* v1.6: ask for an update check on every visit - the browser's own
+             24 h throttle made new deploys take up to a day to reach players */
+          try { if (reg.update) reg.update().catch(function () {}); } catch (e) {}
+        }).catch(function (e) {
+          console.warn('[loader] service worker unavailable:', e);
+        });
+      }
+
+      /* ---------------- v2.4 boot hardening ---------------- */
+      /* (a) purge foreign/old caches NOW, at page parse - BEFORE any part is
+         fetched. Previously this happened only after the boot finished, so a
+         stale cache from an older deploy could serve wrong-but-same-sized
+         parts during the very boot that was supposed to clean it up. */
+      (function purgeForeignCaches() {
+        if (!window.caches || !caches.keys) return;
+        caches.keys().then(function (names) {
+          names.forEach(function (nm) {
+            if (nm !== CACHE_NAME) {
+              console.warn('[loader] purging stale cache:', nm);
+              caches.delete(nm).catch(function () {});
+            }
+          });
+        }).catch(function () {});
+      })();
+
+      /* (b) boot watchdog: if the runner has not entered its main loop within
+         45 s of the boot scripts starting, something died silently (the
+         runner aborts on some wasm-level faults without ever throwing a JS
+         error the page can see). Recover once per session: purge every cache,
+         unregister the service worker and reload - equivalent to the "hard
+         reload" players had to do by hand. */
+      function armBootWatchdog() {
+        var armed = false;
+        try { armed = sessionStorage.getItem('utBootWatchdog') === '1'; } catch (e) {}
+        if (armed) {
+          console.warn('[loader] boot watchdog already fired this session - showing the retry button');
+          setTimeout(function () { fail('THE GAME DID NOT START'); }, 45000);
+          return;
+        }
+        setTimeout(function () {
+          if (window.UT_BOOTED) return;
+          try { sessionStorage.setItem('utBootWatchdog', '1'); } catch (e) {}
+          console.warn('[loader] boot watchdog fired - purging caches and reloading once');
+          var go = function () { window.location.replace(window.location.pathname + '?utwatch=1' + window.location.hash); };
+          var left = 0;
+          function done() { if (--left <= 0) go(); }
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            left++;
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              var q = regs.length;
+              if (!q) return done();
+              regs.forEach(function (rg) {
+                rg.unregister().then(function () { if (--q <= 0) done(); },
+                                      function () { if (--q <= 0) done(); });
+              });
+            }).catch(done);
+          }
+          if (window.caches && caches.keys) {
+            left++;
+            caches.keys().then(function (names) {
+              var q = names.length;
+              if (!q) return done();
+              names.forEach(function (nm) {
+                caches.delete(nm).then(function () { if (--q <= 0) done(); },
+                                       function () { if (--q <= 0) done(); });
+              });
+            }).catch(done);
+          }
+          setTimeout(go, 4000);   /* never hang on a stuck promise */
+        }, 45000);
+      }
+
+      /* ---------------- main ---------------- */
+      async function main() {
+        registerSW();
+        /* v2.3: prefetch the boot scripts in parallel with the 100 MB of
+         * game data - index.js revalidates cheaply (network-first in the
+         * SW) and runner.js lands in the SW cache before the boot needs
+         * it. Failures are ignored; the normal script tags still work. */
+        ['index.js', 'runner.js'].forEach(function (n) {
+          fetch(n).catch(function () {});
+        });
+        try {
+          /* all downloads in parallel - progress is byte-exact across them */
+          var names = PARTS.concat(RUNTIME);
+          updateUI('LOADING GAME DATA');
+          var results = {};
+          var jobs = names.map(function (n) {
+            return fetchFile(n).then(function (data) { results[n] = data; });
+          });
+          await Promise.all(jobs);
+
+          var gameData = mergeParts(PARTS.map(function (p) { return results[p]; }));
+
+          /* build the in-memory file system the runtime will be pointed at */
+          VFS['game.unx'] = URL.createObjectURL(new Blob([gameData]));
+          VFS['runner.wasm'] = URL.createObjectURL(new Blob([results['runner.wasm']], { type: 'application/wasm' }));
+          VFS['runner.data'] = URL.createObjectURL(new Blob([results['runner.data']], { type: 'application/octet-stream' }));
+          VFS['audio-worklet.js'] = URL.createObjectURL(new Blob([results['audio-worklet.js']], { type: 'text/javascript' }));
+          /* v2.3: stub the lang mirrors (nothing in the game reads them);
+             the real files are background-fetched below for the offline
+             cache and swapped in when they arrive. */
+          VFS['lang_en.json'] = URL.createObjectURL(new Blob(['{}'], { type: 'application/json' }));
+          VFS['lang_ja.json'] = URL.createObjectURL(new Blob(['{}'], { type: 'application/json' }));
+          var langLoaded = false;
+          var swapLang = function () {
+            if (langLoaded) return;
+            langLoaded = true;
+            LAZY.forEach(function (n) {
+              fetch(n).then(function (r) {
+                if (!r.ok) return;
+                return r.arrayBuffer().then(function (buf) {
+                  var key = n.indexOf('_ja') >= 0 ? 'lang_ja.json' : 'lang_en.json';
+                  VFS[key] = URL.createObjectURL(new Blob([buf], { type: 'application/json' }));
+                });
+              }).catch(function () {});
+            });
+          };
+
+          /* v1.8 - HARDER SANS: on the winning roll, load the alternate
+           * megalovania now and serve it whenever the runner asks for the
+           * original - the swap is a plain VFS entry, so nothing in the
+           * runner or the SW has to change. Only hard-mode sessions pay
+           * the extra ~3 MB download; the file is cached like the rest. */
+          if (window.__utHardSans) {
+            try {
+              var alt = await fetchFile('mus_zz_megalovania_alternate.ogg');
+              VFS['mus_zz_megalovania.ogg'] = URL.createObjectURL(
+                new Blob([alt], { type: 'audio/ogg' }));
+            } catch (e) {
+              /* alternate unavailable - the fight just uses the normal
+               * Megalovania; nothing else was conditioned on the roll. */
+              console.warn('[loader] harder-sans track unavailable:', e && e.message);
+            }
+          }
+
+          /* clean caches from older versions once we're done with them */
+          caches.keys().then(function (keys) {
+            keys.forEach(function (k) { if (k !== CACHE_NAME) caches.delete(k); });
+          }).catch(function () {});
+
+          installInterceptors();
+          startRunnerScripts();
+
+          /* v2.3: with the game running, finish the offline cache in the
+           * background - the SW stores the lang mirrors so offline boots
+           * have the same file set as before. */
+          setTimeout(swapLang, 3000);
+        } catch (err) {
+          console.error(err);
+          fail('DOWNLOAD FAILED');
+          el.warn.hidden = false;
+          el.warn.textContent = 'CHECK YOUR CONNECTION, THEN RETRY.';
+        }
+      }
+
+      window.addEventListener('error', function () {
+        if (!el.loader.classList.contains('hide') && el.retry.hidden) {
+          el.warn.hidden = false;
+          el.warn.textContent = 'SOMETHING WENT WRONG - DETAILS IN THE CONSOLE (F12).';
+        }
+      });
+
+      if ('storage' in navigator && navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (est) {
+          /* ~250 MB headroom needed for the game + cache; warn early if clearly impossible */
+          if (est.quota && est.quota < 250 * 1048576) {
+            el.warn.hidden = false;
+            el.warn.textContent = 'BROWSER STORAGE IS LOW - THE OFFLINE CACHE MAY NOT FIT.';
+          }
+        }).catch(function () {});
+      }
+
+      main();
+    })();
+    </script>
+  </body>
+</html>
