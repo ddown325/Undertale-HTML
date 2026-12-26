@@ -653,7 +653,7 @@ window.__ring = [];
        *  file (game.unx parts, runner.*, lang/*) so every visitor
        *  re-downloads instead of using their stale offline copy.
        * ========================================================== */
-      var CACHE_VERSION = 'v3.8.1';
+      var CACHE_VERSION = 'v3.8.2';
       var CACHE_NAME = 'undertale-html-' + CACHE_VERSION;
 
       /* exact byte sizes - used for progress when a response has no
@@ -663,7 +663,7 @@ window.__ring = [];
         'game.unx.part2': 19993648,
         'game.unx.part3': 19993648,
         'game.unx.part4': 19993648,
-        'game.unx.part5': 20098740,
+        'game.unx.part5': 106244,
         'runner.wasm': 5645898,
         'runner.data': 12561615,
         'audio-worklet.js': 491
@@ -779,7 +779,8 @@ window.__ring = [];
 
         /* 2. network download with live progress */
         try {
-          var resp = await fetch(url, { cache: 'default', credentials: 'same-origin' });
+          var netUrl = url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + CACHE_VERSION;
+          var resp = await fetch(netUrl, { cache: 'no-cache', credentials: 'same-origin' });
           if (!resp.ok) throw new Error('HTTP ' + resp.status + ' for ' + name);
           var cloneForCache = null;
           try { cloneForCache = resp.clone(); } catch (e) {}
@@ -1110,5 +1111,24 @@ window.__ring = [];
       main();
     })();
     </script>
-  </body>
+  <script>
+/* v3.8.2: when a newer service worker takes over, make sure the player really
+   lands on the new build (the old build could keep serving stale game parts). */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController) { hadController = true; return; }
+    var k = 'utSwReload:' + (typeof CACHE_VERSION !== 'undefined' ? CACHE_VERSION : 'x');
+    if (sessionStorage.getItem(k)) return;
+    sessionStorage.setItem(k, '1');
+    if (window.UT_BOOTED) {
+      try { alert('A NEW VERSION OF UNDERTALE IS AVAILABLE. SAVE YOUR GAME, THEN REFRESH THE PAGE.'); } catch (e) {}
+    } else {
+      location.reload();
+    }
+  });
+})();
+</script>
+</body>
 </html>

@@ -241,3 +241,10 @@ r.onsuccess = function() { var db = r.result; var tx = db.transaction(['FILE_DAT
 If you want, I can also produce a standalone small script that implements these helpers and a test harness (round-trip test using a sample ArrayBuffer / TypedArray) that you can drop into any page to validate behavior before integrating into a live project.
 
 End of notes
+
+
+## v3.8.2 (2026-12-26)
+- FUN 51-55 save points: Flowey now rises out of the ground (laughing) when the save point comes on screen, his speech is white text inside the box with his face portrait (was invisible black-on-black text with no face), his sprite animates while he talks, he sinks away afterwards and the normal SAVE menu opens. Saving from it writes the file. The route flip now happens once, after the speech, and uses a save flag that nothing else in the game uses (old saves are migrated automatically).
+- Naming yourself "kan": both screens now use proper line breaks ("Hey! / That's mine." and "I get to keep this, since / I made this port, nerd."), Japanese included.
+- TV den: the TV shows a readable game menu (DOOMED CORRIDORS / BRICK BREAK, Z play, X off), the player is frozen while it is open, both games return to the menu instead of leaving a black screen, the door is a visible TV icon and you enter/leave at the right spots facing the right way.
+- Loader: game files are always fetched fresh for the new version, and the page reloads once when a newer version has been installed (if the game already started you get a "save, then refresh" message instead).
