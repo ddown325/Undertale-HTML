@@ -944,3 +944,9 @@ and needs no bump.
 - MERCY button in battle is now the BROKEN button, grey-shaded, with Flowey's vines resting flat on top of it (no more floating vines / stone pillars).
 - The vines (and broken button) disappear when you die, so the GAME OVER screen is clean.
 - Save/Ask menu polished: cleaner question, snappier heart cursor, smoother re-entry after Ask.
+
+
+## v3.8.6 (2026-12-27)
+- Save/Ask menu fixed: the heart cursor now sits beside "Save" on the word line (was floating at the bottom-left).
+- MERCY button: single vine resting flat on it (was two stacked at different heights).
+- MERCY button is one assembled dead button, drawn dim/dark (broken look), instead of scattered shatter fragments.
